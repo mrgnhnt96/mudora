@@ -36,4 +36,15 @@ A grid cell with a status (Covered, Partly, Not covered, Works) shows a dot, the
 - **Warn about unsaved or unshared work on the page itself.** Pages run inside a claude.ai frame, where the browser's leave-page prompt never shows. Keep a reminder in view while work is pending (a bar pinned to the bottom with the action in it), and give the button that clears it the attention colour. Once that reminder is up, drop any toast that says the same thing; two messages about one state stack and cover each other. Fade the reminder to about 40% until hover, so it stays quiet while people work; keep it solid on touch screens, which have no hover.
 - **Let a reviewer hide other people's input.** A page where several people review the same thing gets a switch, next to the view controls and reachable with the comments closed, that hides everyone else's comments, replies and unread marks, so a reviewer can form a view first. Who has viewed or approved stays visible: it's progress, not an opinion. Keep the reviewer's own items, remember the choice for that viewer, and say quietly how many items are hidden.
 - **A control never moves when it's used.** Text that appears or changes next to a checkbox, button or switch (a count, a status) goes on the side away from its anchor, or in a reserved space, so the control stays under the pointer.
+- **Feedback on pictures: pins and a pick.** When people are asked which picture or setting they like, give them two things and nothing more: a "Pick this" button that saves one choice per person per question (shown as small count badges on the options, names in the tooltip), and pin comments copied from ultrahand's canvas (a Comment toggle in the controls bar, click a picture to drop a numbered pin, a small box with Cancel and Save, pins open to show who, when and the text, with Delete for the author). No notes panel, areas, threads or hide-others switch: everyone's picks and pins always show, without a line saying so. Save both in the page's database (`pins`, `picks`) so Claude reads them with db_list, and say once, in a closed section, that everyone on the page sees them. A pin left on another state of the picture (a slider step) shows hollow and offers a button that puts the picture back to that state.
 - **Group people by what they did.** When several people share a status, show it once: their avatars overlapped in a row, then the names, then the status ("Ana and Ben viewed"), not "Ana · viewed  Ben · viewed".
+
+
+## Tabs
+
+- **A page with tabs remembers the open tab and the scroll position** in localStorage (wrapped in try/catch), so a republish doesn't throw the reader back to the first tab. Morgan: "when you updated it, it moved to paying the cards".
+
+## Screenshots and photos
+
+- Phone screenshots go in `.media-pair.phones`: tall frames sized to the screen, centred, with no black bars beside a narrow picture.
+- Every screenshot or photo on a page opens full screen when clicked (the lightbox in the starters' tip.js; Escape or a click closes it), so the reader can see the detail a small card hides.
