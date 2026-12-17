@@ -62,9 +62,9 @@ Diff review needs a baseline: the page as it was the last time it passed review.
 
 ## Files
 
-`mudora` is the Rust command in `cli/` (install: INSTALL.md). It reads `reviewer-prompt.md`, SKILL.md and `types/` from the skill folder, `~/.claude/skills/mudora` by default or `--skill-dir <dir>`.
+`mudora` is the Rust command in `cli/` (install: INSTALL.md). It reads `reviewer-prompt.md`, SKILL.md, `writing.md` and `types/` from the skill folder, `~/.claude/skills/mudora` by default or `--skill-dir <dir>`.
 
-- `mudora review` extracts the page text and the diff, fills in `reviewer-prompt.md` with them, the "Rules for every page" section of SKILL.md and the Checklist of the page's type file, runs the headless reviewer lean (no user settings, plugins, MCP servers or tools), writes its reply to `--out` and prints only the finding count. It appends the entry to `review-log.md`.
+- `mudora review` extracts the page text and the diff, fills in `reviewer-prompt.md` with them, the "Rules for every page" section of SKILL.md, the "Rules" section of writing.md and the Checklist of the page's type file, runs the headless reviewer lean (no user settings, plugins, MCP servers or tools), writes its reply to `--out` and prints only the finding count. It appends the entry to `review-log.md`.
 - `review-log.md` is the global log of findings and decisions; `mudora review` appends to it.
 - `mudora find-session <link>` finds the session that last published a page, from the Claude transcripts. It recognises the `Artifact` tool and the claude-artifacts MCP tools. `source` is empty when the page was sent inline; use the live page then.
 - `mudora page-text page.html` prints what a reader sees; `mudora page-text old.html new.html` prints the text diff.

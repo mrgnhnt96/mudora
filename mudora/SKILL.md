@@ -14,6 +14,7 @@ The rules live in layers. Read this file, then the one type file for the page, p
 | `SKILL.md` (this file) | Rules for every page, how to work, where feedback goes | Every page |
 | [components.md](components.md) | Option cards, chart behaviour, interactive pieces | Any page that has that piece |
 | [charts.md](charts.md) | Which chart for which question | Any page with a chart |
+| [writing.md](writing.md) | Plain writing: word choice, sentences, punctuation, patterns to avoid | Every word a reader sees, on every page |
 | `types/<type>.md` | The shape, variants and review checklist for one type | Only pages of that type |
 | `starters/` | HTML to start research, results, evidence and design-doc pages from; one shared style (`base.css`, copied in by `sync_css.py`) | New pages |
 | [pages.md](pages.md) | Every page, its type and its link | Lookup |
@@ -57,6 +58,7 @@ Every piece of feedback the user gives on a page, however small, is fixed on the
    | a fact, a typo or wording on this page only | the page only (log it as "→ page only") |
    | how this type of page is laid out or what it contains ("research pages should…", a section only this type has) | `types/<type>.md` |
    | a piece that appears on several types, wherever it appears (every option card, every chart, every review switch) | [components.md](components.md), or [charts.md](charts.md) for choosing a chart |
+   | word choice, sentence style or punctuation on any page | [writing.md](writing.md) |
    | writing, tone, layout or honesty on any page ("never…", "always…", "any page…") | "Rules for every page" below |
 3. **When the scope is unclear, go narrow.** Put it in the type file and say so: "Added to research pages only (types/research.md); say if it should apply to every page." Don't widen a rule to every page on a guess. If the same lesson later comes up on a second type, move it up to components.md or the general rules and delete the narrower copies.
 4. **Rewrite, don't stack.** If the feedback replaces an older rule, rewrite that rule where it lives, and remove any copy of it in another layer. Search the skill for the old wording first (`grep -rn` across the folder) so no conflicting copy survives.
@@ -70,7 +72,7 @@ Every piece of feedback the user gives on a page, however small, is fixed on the
 1. **Show the minimum needed to understand the problem and the solution.** Aim for a page that can be read in a few minutes. Cut anything that repeats: a "top five" section that restates findings shown later was removed. The page tells one story, and each section moves it forward. Before keeping a section, say in one line what it teaches the reader and which decision it supports. If you can't, cut it or fold its one useful number into the section that needs it. A set of measurements that are true but don't answer a question is not a section.
 2. **Keep the visible text non-technical.** The explanation has no class names, file paths, line numbers, code identifiers or tool names. Say what something does ("the old main screen", "one cleanup list", "the performance tools"), not what it's called in code.
 3. **Collapse code and technical detail.** Code, file-by-file tables, raw measurements and full checklists go in closed `<details>` sections below the plain explanation. Never put them inside the explanation itself. Summary labels are plain names, with no "(technical)" tags.
-4. **Keep the tone matter-of-fact.** Don't be dramatic, don't use power statements, and keep it slightly informal. The page informs; it doesn't sell. Say what something is, not what it isn't: leave out defensive caveats such as "so they don't add up". If a sentence exists only to stop the reader misreading something, fix the thing instead.
+4. **Keep the tone matter-of-fact.** Don't be dramatic, don't use power statements, and keep it slightly informal. The page informs; it doesn't sell. Say what something is, not what it isn't: leave out defensive caveats such as "so they don't add up". If a sentence exists only to stop the reader misreading something, fix the thing instead. Every visible word follows the plain writing rules in [writing.md](writing.md): everyday words, complete sentences, no dashes, no jargon, no analogies.
 5. **Include only what was actually done or measured.** Don't bring up work that wasn't done, estimates from things that weren't measured, or anything not on the main branch: uncommitted changes, reverted test builds, local-only notes.
 6. **Move code locations out of the body.** If they're needed, list them as numbered references at the bottom and point to them with superscripts.
 7. **Mention the setup once, at the bottom, collapsed.** Explain things like the devices, debug and profile builds, or which tool measured what, once in a closed "Setup" section near the end of the page (just above the references). Readers don't need it up front. Don't repeat it on every chart or row.
@@ -108,6 +110,7 @@ Every piece of feedback the user gives on a page, however small, is fixed on the
 ## How to work on a page
 
 - **Start from the type's starter** in `starters/` (copy it to the scratchpad and fill it in), keep its marker, and read the type's file before writing. Keep one doctype and one `<html>` per file, and never inline a large library (highlight.js and the like): load it from a CDN, or skip it.
+- **Do the plain pass before the review.** Read every visible line against [writing.md](writing.md) and rewrite what breaks it (its "The plain pass" section). When the user says a page reads weird, sounds like AI or asks to deslopify it, run the pass over the whole page.
 - **Review before every publish.** Follow [review.md](review.md) before a page goes out. A fresh reviewer in a headless Claude (`mudora review`, never a subagent, so it doesn't bloat this session) reads it as a newcomer and checks that every statement makes sense, the page flows, and each section brings value. The first version gets a full review. When the user asks for changes, the reviewer gets only the diff since the last reviewed version, plus what that change affects elsewhere, not the whole page. The reviewer only reports; the session that wrote the page decides each finding, fixes what holds up without asking the user, logs its decisions in the global [review-log.md](review-log.md), saves the published file as `<name>.reviewed.html` for the next diff, and tells the user in one line what the review changed. When the user asks to review a page by link, hand the findings to the session that last published it (review.md). Skim review-log.md's "Patterns" before writing a page.
 - **Once the user gives direction, apply every fix.** When the user answers a set of proposed fixes, make all of them and publish; ask again only about facts only the user knows (which app a version is, who decides). Don't send the fix list back for another OK.
 - **Update in place:** republish to the same URL, with a short label on each publish.
@@ -118,5 +121,6 @@ Every piece of feedback the user gives on a page, however small, is fixed on the
 ## Files
 
 - [review.md](review.md), the `mudora` command (`review`, `page-text`, `find-session`), `reviewer-prompt.md`, `review-log.md`: the review before publishing. `mudora review --type <type>` (or the page's marker) adds that type's checklist to the review.
+- [writing.md](writing.md): the plain writing rules and the plain pass.
 - [pages.md](pages.md): every page with its type and link.
 - [corrections.md](corrections.md): the correction log.
