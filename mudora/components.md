@@ -42,7 +42,7 @@ A grid cell with a status (Covered, Partly, Not covered, Works) shows a dot, the
 
 ## Tabs
 
-- **A page with tabs remembers the open tab and the scroll position** in localStorage (wrapped in try/catch), so a republish doesn't throw the reader back to the first tab. Morgan: "when you updated it, it moved to paying the cards".
+- **A page with tabs remembers the open tab and the scroll position** in localStorage (wrapped in try/catch), so a republish doesn't throw the reader back to the first tab.
 
 ## Screenshots and photos
 

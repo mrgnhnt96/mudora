@@ -14,7 +14,7 @@
 - **Every item on a findings page helps a decision.** Leave out helpers, tooling and scaffolding the work used (for example a manual-run switch that saved agents during experiments). If an item is neither an option to ship nor a risk to one, it goes in chat, not on the page.
 - **Let the reader see each named option.** When the page lists visual choices (screens, looks, designs), make each name a button that shows that option's picture, rather than one picture beside a list of names.
 - **Check every picture before publishing.** Test renders can draw text in a font the test doesn't load as solid squares; render again with the real fonts, or use another source.
-- **Show samples in the kind of event the audience works most.** Sample names, dates and colours match the audience's usual events (weddings for a wedding business), not whatever the test data happened to use.
+- **Show samples in the kind of event the audience works most.** Sample names, dates and colours match the audience's usual events (the kind of customer the audience serves most), not whatever the test data happened to use.
 
 ## Checklist
 
