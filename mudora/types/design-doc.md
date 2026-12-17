@@ -25,7 +25,13 @@ Reuse their layout: colour tokens, platform badges (Android, iOS, Both), severit
 
 **Leave out:** rollout, effort, open questions, PR breakdowns and complexity scores. A PR plan scored with the team's complexity rubric belongs in a **sprint proposal**, which is a different kind of doc from these design docs. Give estimates in chat, unless the user asks for them on the page; questions follow rule 36.
 
+**The contents list follows the reader.** On wide screens, one soft pill sits behind the section being read and slides to the next entry as the reader scrolls past a section (in a tabbed doc, to the tab that's open). It stays still for readers who turn off motion. Both design-doc starters already include it.
+
+**A frosted title bar follows the reader.** Once the page title scrolls out of view, a thin bar with a backdrop blur slides down from the top with the title in it. Tapping it goes back to the top. It isn't there while the title itself is on screen, so the title never shows twice. Both design-doc starters already include it.
+
 **Effort and impact section (when asked).** When someone asks for effort and user impact, add an "Effort and impact" section. In a tabbed doc it goes inside each tab (Shared, Android, iOS), just before Risks, with only that tab's items. Never put it above the tabs. In a single-page doc it goes right after the TL;DR. Effort is described by scope (how many screens, spots, test checks), never by days or weeks. "What improves" lists results after the change, not the current state. Keep it plain and brief, with only measured or counted data. No mention of test builds.
+
+**Design previews aren't mudora pages.** A page that previews a design (a site, screen or email at several widths, states or schemes) is built in the ultrahand canvas with its skill, not as a hand-made viewer here. Its size presets are named by device ("Phone", "Large phone", "Tablet", "Desktop"), not pixel counts.
 
 **Scope:** cover every affected platform. When the work is designed for one platform, the matching work for the others goes in the same doc.
 

@@ -11,6 +11,7 @@ A guide tells someone how to do something themselves, end to end.
 - **Step labels name the place** as a bare noun (rule 21).
 - **One path per device kind** when the steps differ (rule 23 names).
 - Prerequisites the reader must already have go first, in one line each.
+- **A guide that covers several apps or tools gets one tab per app** (plus an Overview tab), so the reader doesn't scroll past the others. The tab bar sits in the sticky header, the open tab is kept in the address (`#photos`), and each tab holds its own closed commands section.
 
 ## Checklist
 
