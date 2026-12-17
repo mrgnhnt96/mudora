@@ -119,10 +119,28 @@ fn section_after<'a>(text: &'a str, header: &str) -> Option<(&'a str, Option<usi
 
 fn page_rules(skill: &Path) -> Result<String, String> {
     let text = read_text(&skill.join("SKILL.md"))?;
-    Ok(match section_after(&text, "## Rules for every page\n") {
+    let mut rules = match section_after(&text, "## Rules for every page\n") {
         Some((body, Some(end))) => strip(&body[..end]).to_owned(),
         _ => String::new(),
-    })
+    };
+    rules.push_str(&writing_rules(skill)?);
+    Ok(rules)
+}
+
+/// The "Rules" section of writing.md, the plain writing rules, when the skill has one.
+fn writing_rules(skill: &Path) -> Result<String, String> {
+    let path = skill.join("writing.md");
+    if !path.exists() {
+        return Ok(String::new());
+    }
+    let text = read_text(&path)?;
+    let Some((body, end)) = section_after(&text, "## Rules\n") else {
+        return Ok(String::new());
+    };
+    let list = strip(&body[..end.unwrap_or(body.len())]);
+    Ok(format!(
+        "\n\nPlain writing rules for every visible word (writing.md):\n\n{list}"
+    ))
 }
 
 fn page_type(page: &Path, given_type: Option<&str>) -> Result<Option<String>, String> {

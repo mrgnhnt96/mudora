@@ -301,3 +301,18 @@ fn session_lookup_is_the_recorded_answer() {
         assert_eq!(session(home.path(), link), recorded, "{link}");
     }
 }
+
+#[test]
+fn writing_rules_join_the_page_rules() {
+    let review = Review::new(FINDINGS);
+    fs::write(
+        review.skill.join("writing.md"),
+        "# Plain writing\n\nIntro.\n\n## Rules\n\n### Words\n\n1. Use plain words.\n\n## The plain pass\n\nNot sent.\n",
+    )
+    .unwrap();
+    succeed(review.run(&[&page("new.html"), "--subject", "the sync work"]));
+    let prompt = review.fake.prompt();
+    let expected = "\n\nPlain writing rules for every visible word (writing.md):\n\n### Words\n\n1. Use plain words.\n</rules>";
+    assert!(prompt.contains(expected), "{prompt}");
+    assert!(!prompt.contains("Not sent."));
+}
